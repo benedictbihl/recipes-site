@@ -46,29 +46,15 @@
       }
 
       .app {
-        width: 100%;
-        max-width: 100%;
+        width: min(100%, 1120px);
         min-height: 100vh;
-        display: grid;
-        grid-template-columns: minmax(270px, 330px) minmax(0, 1fr);
-      }
-
-      .sidebar {
-        position: sticky;
-        top: 0;
-        height: 100vh;
-        overflow: auto;
-        padding: 28px;
-        border-right: 1px solid rgba(32, 33, 29, 0.12);
-        background: rgba(255, 253, 250, 0.78);
-        backdrop-filter: blur(18px);
+        margin: 0 auto;
       }
 
       .brand {
         display: flex;
         align-items: center;
         gap: 12px;
-        margin-bottom: 24px;
       }
 
       .brand-mark {
@@ -96,7 +82,7 @@
       }
 
       .search {
-        width: 100%;
+        width: min(100%, 440px);
         min-height: 44px;
         padding: 0 14px;
         border: 1px solid var(--line);
@@ -112,75 +98,28 @@
         box-shadow: 0 0 0 3px rgba(38, 112, 100, 0.16);
       }
 
-      .filter-group {
-        margin-top: 22px;
-      }
-
-      .filter-group summary {
-        list-style: none;
-        cursor: pointer;
-      }
-
-      .filter-group summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .filter-title {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin: 0 0 8px;
-        color: var(--muted);
-        font-size: 0.78rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .filter-title::after {
-        content: "⌄";
-        color: var(--accent);
-        font-size: 1rem;
-        line-height: 1;
-        transition: transform 0.18s ease;
-      }
-
-      .filter-group[open] .filter-title::after {
-        transform: rotate(180deg);
-      }
-
-      .chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .chip {
-        min-height: 34px;
-        padding: 6px 10px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: var(--surface);
-        color: var(--ink);
-        cursor: pointer;
-        font: inherit;
-        font-size: 0.92rem;
-      }
-
-      .chip[aria-pressed="true"] {
-        border-color: var(--accent);
-        background: var(--accent);
-        color: #fff;
-      }
-
       .main {
         min-width: 0;
         max-width: 100%;
-        padding: 30px clamp(22px, 3vw, 48px) 48px;
+        padding: 28px clamp(18px, 4vw, 54px) 48px;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
+      }
+
+      .topbar {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        margin-bottom: 32px;
+        padding: 18px 20px;
+        border: 1px solid rgba(32, 33, 29, 0.1);
+        border-radius: 12px;
+        background: rgba(255, 253, 250, 0.82);
+        box-shadow: 0 8px 28px rgba(42, 35, 22, 0.07);
+        backdrop-filter: blur(16px);
       }
 
       .toolbar {
@@ -284,6 +223,45 @@
         border-bottom: 1px solid rgba(32, 33, 29, 0.1);
       }
 
+      .detail-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .share-button {
+        flex: 0 0 auto;
+        min-height: 40px;
+        padding: 8px 13px;
+        border: 1px solid rgba(38, 112, 100, 0.35);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.78);
+        color: var(--accent-strong);
+        cursor: pointer;
+        font: inherit;
+        font-weight: 750;
+      }
+
+      .share-button:hover {
+        border-color: var(--accent);
+        background: #fff;
+      }
+
+      .share-button:focus-visible {
+        outline: 3px solid rgba(38, 112, 100, 0.22);
+        outline-offset: 2px;
+      }
+
+      .share-status {
+        min-height: 1.4em;
+        margin: 10px 0 0;
+        color: var(--accent-strong);
+        font-size: 0.86rem;
+        font-weight: 700;
+        text-align: right;
+      }
+
       .detail-header h2 {
         margin: 0;
         max-width: 18ch;
@@ -369,20 +347,6 @@
       }
 
       @media (max-width: 900px) {
-        .app {
-          display: block;
-        }
-
-        .sidebar {
-          position: static;
-          height: auto;
-          padding: 16px;
-          border-right: 0;
-          border-bottom: 1px solid rgba(32, 33, 29, 0.12);
-          background: rgba(255, 253, 250, 0.94);
-          backdrop-filter: none;
-        }
-
         .layout {
           width: 100%;
           align-items: stretch;
@@ -415,7 +379,7 @@
         }
 
         .brand {
-          margin-bottom: 14px;
+          width: 100%;
         }
 
         h1 {
@@ -430,29 +394,20 @@
           min-height: 46px;
         }
 
-        .filter-group {
-          margin-top: 14px;
-        }
-
-        .filter-group:not([open]) {
-          margin-top: 10px;
-        }
-
-        .chips {
-          max-width: 100%;
-          padding-bottom: 2px;
-          flex-wrap: nowrap;
-          overflow-x: auto;
-          -webkit-overflow-scrolling: touch;
-        }
-
-        .chip {
-          flex: 0 0 auto;
-          white-space: nowrap;
-        }
-
         .main {
           padding: 16px 14px 36px;
+        }
+
+        .topbar {
+          align-items: stretch;
+          flex-direction: column;
+          gap: 16px;
+          margin-bottom: 18px;
+          padding: 16px;
+        }
+
+        .search {
+          width: 100%;
         }
 
         .toolbar {
@@ -496,6 +451,20 @@
           font-size: 1.65rem;
         }
 
+        .detail-heading {
+          align-items: stretch;
+          flex-direction: column;
+          gap: 14px;
+        }
+
+        .share-button {
+          width: 100%;
+        }
+
+        .share-status {
+          text-align: left;
+        }
+
         .detail-header,
         .detail-body {
           padding: 20px 16px;
@@ -527,41 +496,30 @@
   </head>
   <body>
     <div class="app">
-      <aside class="sidebar">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">🍳</div>
-          <div>
-            <h1>Bene & Iga Recipes</h1>
-            <p class="subtitle">Markdown-Rezepte, schnell durchsuchbar.</p>
-          </div>
-        </div>
-
-        <input
-          id="search"
-          class="search"
-          type="search"
-          autocomplete="off"
-          placeholder="Suchen: Pasta, Tofu, quick..."
-        />
-
-        <details class="filter-group" open>
-          <summary class="filter-title">Kategorie</summary>
-          <div id="categoryFilters" class="chips"></div>
-        </details>
-
-        <details class="filter-group" open>
-          <summary class="filter-title">Tags</summary>
-          <div id="tagFilters" class="chips"></div>
-        </details>
-      </aside>
-
       <main class="main">
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">🍳</div>
+            <div>
+              <h1>Bene & Iga Recipes</h1>
+              <p class="subtitle">Markdown-Rezepte, schnell durchsuchbar.</p>
+            </div>
+          </div>
+          <input
+            id="search"
+            class="search"
+            type="search"
+            autocomplete="off"
+            placeholder="Rezepte durchsuchen..."
+            aria-label="Rezepte durchsuchen"
+          />
+        </header>
+
         <div class="toolbar">
           <div>
             <strong>Rezepte</strong>
             <span id="count" class="count"></span>
           </div>
-          <span id="activeFilter" class="count"></span>
         </div>
 
         <div class="layout">
@@ -575,19 +533,14 @@
       const state = {
         recipes: [],
         query: "",
-        category: "all",
-        tag: "all",
         selectedSlug: "",
       };
 
       const els = {
         search: document.querySelector("#search"),
-        categoryFilters: document.querySelector("#categoryFilters"),
-        tagFilters: document.querySelector("#tagFilters"),
         recipeList: document.querySelector("#recipeList"),
         recipeDetail: document.querySelector("#recipeDetail"),
         count: document.querySelector("#count"),
-        activeFilter: document.querySelector("#activeFilter"),
       };
 
       const labels = {
@@ -612,51 +565,46 @@
         ].filter(Boolean);
       }
 
-      function chip(container, label, value, current, onClick) {
-        const button = document.createElement("button");
-        button.className = "chip";
-        button.type = "button";
-        button.textContent = label;
-        button.setAttribute("aria-pressed", String(value === current));
-        button.addEventListener("click", () => onClick(value));
-        container.appendChild(button);
+      function recipeUrl(slug) {
+        const url = new URL(window.location.pathname, window.location.origin);
+        url.searchParams.set("recipe", slug);
+        return url.toString();
       }
 
-      function renderFilters(data) {
-        els.categoryFilters.innerHTML = "";
-        els.tagFilters.innerHTML = "";
+      function slugFromUrl() {
+        return new URL(window.location.href).searchParams.get("recipe") || "";
+      }
 
-        chip(els.categoryFilters, "Alle", "all", state.category, (value) => {
-          state.category = value;
-          render();
-        });
-        data.categories.forEach((category) =>
-          chip(els.categoryFilters, pretty(category), category, state.category, (value) => {
-            state.category = value;
-            render();
-          }),
-        );
+      function syncUrl(slug, mode = "replace") {
+        if (!slug || slugFromUrl() === slug) return;
+        const method = mode === "push" ? "pushState" : "replaceState";
+        window.history[method]({ recipe: slug }, "", recipeUrl(slug));
+      }
 
-        chip(els.tagFilters, "Alle", "all", state.tag, (value) => {
-          state.tag = value;
-          render();
-        });
-        data.tags.slice(0, 18).forEach((tag) =>
-          chip(els.tagFilters, `#${tag}`, tag, state.tag, (value) => {
-            state.tag = value;
-            render();
-          }),
-        );
+      async function shareRecipe(recipe) {
+        const url = recipeUrl(recipe.slug);
+        const shareData = {
+          title: recipe.title,
+          text: `${recipe.title} – Bene & Iga Recipes`,
+          url,
+        };
+
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            return "Link geteilt.";
+          } catch (error) {
+            if (error.name === "AbortError") return "";
+          }
+        }
+
+        await navigator.clipboard.writeText(url);
+        return "Link kopiert.";
       }
 
       function filteredRecipes() {
         const query = state.query.trim().toLowerCase();
-        return state.recipes.filter((recipe) => {
-          const categoryMatch = state.category === "all" || recipe.category === state.category;
-          const tagMatch = state.tag === "all" || recipe.tags.includes(state.tag);
-          const queryMatch = !query || recipe.searchText.includes(query);
-          return categoryMatch && tagMatch && queryMatch;
-        });
+        return state.recipes.filter((recipe) => !query || recipe.searchText.includes(query));
       }
 
       function renderList(recipes) {
@@ -674,6 +622,7 @@
           `;
           button.addEventListener("click", () => {
             state.selectedSlug = recipe.slug;
+            syncUrl(recipe.slug, "push");
             render();
             if (window.matchMedia("(max-width: 900px)").matches) {
               els.recipeDetail.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -702,7 +651,13 @@
 
         els.recipeDetail.innerHTML = `
           <header class="detail-header">
-            <h2>${recipe.title}</h2>
+            <div class="detail-heading">
+              <h2>${recipe.title}</h2>
+              <button class="share-button" type="button" data-share-recipe>
+                ↗ Rezept teilen
+              </button>
+            </div>
+            <p class="share-status" role="status" aria-live="polite"></p>
             <div class="detail-facts">
               ${facts.map((fact) => `<span class="fact">${fact}</span>`).join("")}
             </div>
@@ -712,21 +667,26 @@
             <p class="source">Quelle: <code>${recipe.sourcePath}</code></p>
           </div>
         `;
+
+        const shareButton = els.recipeDetail.querySelector("[data-share-recipe]");
+        const shareStatus = els.recipeDetail.querySelector(".share-status");
+        shareButton.addEventListener("click", async () => {
+          shareStatus.textContent = "";
+          try {
+            shareStatus.textContent = await shareRecipe(recipe);
+          } catch (error) {
+            shareStatus.textContent = "Link konnte nicht kopiert werden.";
+          }
+        });
       }
 
       function render() {
-        renderFilters(window.recipeData);
         const recipes = filteredRecipes();
         if (!recipes.some((recipe) => recipe.slug === state.selectedSlug)) {
           state.selectedSlug = recipes[0]?.slug || "";
+          syncUrl(state.selectedSlug);
         }
         els.count.textContent = `(${recipes.length}/${state.recipes.length})`;
-        els.activeFilter.textContent = [
-          state.category !== "all" && pretty(state.category),
-          state.tag !== "all" && `#${state.tag}`,
-        ]
-          .filter(Boolean)
-          .join(" · ");
         renderList(recipes);
         renderDetail(recipes.find((recipe) => recipe.slug === state.selectedSlug));
       }
@@ -735,18 +695,23 @@
         const response = await fetch("recipes.json", { cache: "no-store" });
         window.recipeData = await response.json();
         state.recipes = window.recipeData.recipes;
-        state.selectedSlug = state.recipes[0]?.slug || "";
-        const mobileQuery = window.matchMedia("(max-width: 560px)");
-        const syncFilterState = () => {
-          document.querySelectorAll(".filter-group").forEach((group) => {
-            group.open = !mobileQuery.matches;
-          });
-        };
-        syncFilterState();
-        mobileQuery.addEventListener("change", syncFilterState);
+        const requestedSlug = slugFromUrl();
+        state.selectedSlug = state.recipes.some((recipe) => recipe.slug === requestedSlug)
+          ? requestedSlug
+          : state.recipes[0]?.slug || "";
+        syncUrl(state.selectedSlug);
         els.search.addEventListener("input", (event) => {
           state.query = event.target.value;
           render();
+        });
+        window.addEventListener("popstate", () => {
+          const slug = slugFromUrl();
+          if (state.recipes.some((recipe) => recipe.slug === slug)) {
+            state.selectedSlug = slug;
+            state.query = "";
+            els.search.value = "";
+            render();
+          }
         });
         render();
       }

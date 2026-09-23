@@ -1,6 +1,6 @@
 {
   "generatedAt": "build-time",
-  "recipeCount": 19,
+  "recipeCount": 20,
   "categories": [
     "breakfast",
     "dinner",
@@ -21,6 +21,7 @@
     "brokkoli",
     "buttermilk",
     "champignons",
+    "chicken",
     "chili",
     "comfort-food",
     "custom",
@@ -52,6 +53,7 @@
     "nudelsalat",
     "ofen",
     "ofengericht",
+    "one-pot",
     "orecchiette",
     "orzo",
     "oven",
@@ -63,6 +65,7 @@
     "polish-inspired",
     "quick",
     "reis",
+    "risoni",
     "risotto-ish",
     "rotkraut",
     "salad",
@@ -70,7 +73,10 @@
     "schmorgericht",
     "schwäbisch",
     "smoky",
+    "soup",
+    "spinach",
     "stew",
+    "sun-dried-tomatoes",
     "tempeh",
     "tex-mex-inspired",
     "tofu",
@@ -124,6 +130,29 @@
       "sourcePath": "recipes/dinner/brokkoli-nudelauflauf-mit-veggie-schinken-nuggets.md",
       "html": "<p><strong>Category:</strong> dinner</p>\n<p><strong>Cuisine:</strong> German-inspired</p>\n<p><strong>Prep time:</strong> 25 min</p>\n<p><strong>Cook time:</strong> 25 min</p>\n<p><strong>Serves:</strong> 4 people</p>\n<p><strong>Diet:</strong> Vegetarian 🌱</p>\n<p><strong>Source:</strong> Ernährungsrat Münster e.V. — https://www.ernaehrungsrat-muenster.de/mitmachen/brokkoli-nudelauflauf/</p>\n<p><em>Cremiger Nudelauflauf mit Brokkoli, Gouda und veganen Schinkenwürfeln.</em></p>\n<h3>Ingredients</h3>\n<ul>\n<li>500 g Brokkoli</li>\n<li>400 g Hörnchennudeln oder Makkaroni</li>\n<li>1 Packung Billie Green Schinkenwürfel vegan (ca. 150 g)</li>\n<li>1 Zwiebel</li>\n<li>1 Knoblauchzehe</li>\n<li>30 g Butter</li>\n<li>30 g Mehl (Type 405)</li>\n<li>300 ml Gemüsebrühe</li>\n<li>200 ml Sahne</li>\n<li>150 g Gouda, gerieben</li>\n<li>Salz</li>\n<li>schwarzer Pfeffer</li>\n<li>frisch geriebene Muskatnuss</li>\n</ul>\n<h3>Instructions</h3>\n<ol>\n<li>Backofen auf 180 °C Ober-/Unterhitze vorheizen. Eine Auflaufform mit etwas Butter einfetten.</li>\n<li>Nudeln in Salzwasser knapp bissfest kochen, abgießen und kurz abschrecken.</li>\n<li>Brokkoli waschen, in Röschen teilen und 2 Minuten in kochendem Salzwasser vorgaren. TK-Brokkoli nach Packungsangabe vorbereiten.</li>\n<li>Zwiebel und Knoblauch fein würfeln. Die veganen Schinkenwürfel nach Packungsangabe kurz anbraten, damit sie etwas Röstaroma bekommen.</li>\n<li>Butter in einem Topf zerlassen. Zwiebel und Knoblauch darin 2–3 Minuten glasig dünsten, Mehl zugeben und kurz anschwitzen.</li>\n<li>Kalte Gemüsebrühe nach und nach einrühren. Unter Rühren 1–2 Minuten köcheln lassen, Sahne und etwa ein Drittel des Goudas einrühren. Mit Salz, Pfeffer und Muskat abschmecken.</li>\n<li>Nudeln, Brokkoli und die veganen Schinkenwürfel in der Auflaufform vermengen. Sauce darüber verteilen und mit dem restlichen Käse bestreuen.</li>\n<li>Etwa 25 Minuten backen, bis der Käse goldgelb ist. Kurz stehen lassen und servieren.</li>\n</ol>\n<h3>Notes</h3>\n<ul>\n<li>Die Billie Green Schinkenwürfel sind die vegetarische Ergänzung zum Originalrezept und können direkt mit Nudeln und Brokkoli in die Form.</li>\n<li>Für eine etwas leichtere Variante funktioniert Kochsahne gut.</li>\n<li>Passt gut mit einem grünen Salat.</li>\n</ul>\n<h3>Tags</h3>\n<p>#auflauf #nudeln #brokkoli #schinkenwuerfel #billie-green #vegetarian #ofengericht #familienessen</p>",
       "searchText": "brokkoli-nudelauflauf mit veganen schinkenwürfeln dinner german-inspired vegetarian 🌱 auflauf billie-green brokkoli familienessen nudeln ofengericht schinkenwuerfel vegetarian   brokkoli nudelauflauf mit veganen schinkenwürfeln\n\n category:  dinner\n cuisine:  german inspired\n prep time:  25 min\n cook time:  25 min\n serves:  4 people\n diet:  vegetarian 🌱\n source:  ernährungsrat münster e.v. — https://www.ernaehrungsrat muenster.de/mitmachen/brokkoli nudelauflauf/\n\n cremiger nudelauflauf mit brokkoli, gouda und veganen schinkenwürfeln. \n\n  ingredients\n\n      500 g brokkoli\n      400 g hörnchennudeln oder makkaroni\n      1 packung billie green schinkenwürfel vegan  ca. 150 g \n      1 zwiebel\n      1 knoblauchzehe\n      30 g butter\n      30 g mehl  type 405 \n      300 ml gemüsebrühe\n      200 ml sahne\n      150 g gouda, gerieben\n      salz\n      schwarzer pfeffer\n      frisch geriebene muskatnuss\n\n  instructions\n\n1. backofen auf 180 °c ober /unterhitze vorheizen. eine auflaufform mit etwas butter einfetten.\n2. nudeln in salzwasser knapp bissfest kochen, abgießen und kurz abschrecken.\n3. brokkoli waschen, in röschen teilen und 2 minuten in kochendem salzwasser vorgaren. tk brokkoli nach packungsangabe vorbereiten.\n4. zwiebel und knoblauch fein würfeln. die veganen schinkenwürfel nach packungsangabe kurz anbraten, damit sie etwas röstaroma bekommen.\n5. butter in einem topf zerlassen. zwiebel und knoblauch darin 2–3 minuten glasig dünsten, mehl zugeben und kurz anschwitzen.\n6. kalte gemüsebrühe nach und nach einrühren. unter rühren 1–2 minuten köcheln lassen, sahne und etwa ein drittel des goudas einrühren. mit salz, pfeffer und muskat abschmecken.\n7. nudeln, brokkoli und die veganen schinkenwürfel in der auflaufform vermengen. sauce darüber verteilen und mit dem restlichen käse bestreuen.\n8. etwa 25 minuten backen, bis der käse goldgelb ist. kurz stehen lassen und servieren.\n\n  notes\n\n  die billie green schinkenwürfel sind die vegetarische ergänzung zum originalrezept und können direkt mit nudeln und brokkoli in die form.\n  für eine etwas leichtere variante funktioniert kochsahne gut.\n  passt gut mit einem grünen salat.\n\n  tags\n\n auflauf  nudeln  brokkoli  schinkenwuerfel  billie green  vegetarian  ofengericht  familienessen\n"
+    },
+    {
+      "slug": "dinner-cremige-haehnchen-risoni-suppe",
+      "title": "Cremige Hähnchen-Risoni-Suppe",
+      "category": "dinner",
+      "cuisine": "Italian-inspired",
+      "prepTime": "20 min",
+      "cookTime": "30 min",
+      "serves": "4 people",
+      "diet": "Contains chicken",
+      "tags": [
+        "chicken",
+        "one-pot",
+        "orzo",
+        "risoni",
+        "soup",
+        "spinach",
+        "stew",
+        "sun-dried-tomatoes"
+      ],
+      "sourcePath": "recipes/dinner/cremige-haehnchen-risoni-suppe.md",
+      "html": "<p><strong>Category:</strong> dinner</p>\n<p><strong>Cuisine:</strong> Italian-inspired</p>\n<p><strong>Prep time:</strong> 20 min</p>\n<p><strong>Cook time:</strong> 30 min</p>\n<p><strong>Serves:</strong> 4 people</p>\n<p><strong>Diet:</strong> Contains chicken</p>\n<p><strong>Source:</strong> Von Bene übermitteltes Rezept, metrisch umgerechnet</p>\n<p>Cremige, würzige Suppe zwischen Eintopf und One-Pot-Orzo – mit Hähnchen, sonnengetrockneten Tomaten, Spinat und Basilikum.</p>\n<h3>Ingredients</h3>\n<ul>\n<li>600 g Hähnchenbrust</li>\n<li>1 mittelgroße gelbe Zwiebel</li>\n<li>3 Knoblauchzehen</li>\n<li>3 Karotten</li>\n<li>3 Stangen Staudensellerie</li>\n<li>1 Glas sonnengetrocknete Tomaten in Öl (ca. 200 g; Öl aufbewahren)</li>\n<li>2 EL Tomatenmark (ca. 30 g)</li>\n<li>120 ml trockener Weißwein</li>\n<li>1 l Wasser</li>\n<li>1 Hühnerbrühwürfel für 1 l Wasser oder 1 EL Hühnerbrühpaste</li>\n<li>150 g Risoni / Orzo / Kritharaki</li>\n<li>250 ml Kochsahne oder Sahne</li>\n<li>60 g frischer Babyspinat (ca. 2 Handvoll)</li>\n<li>1 Handvoll frisches Basilikum</li>\n<li>40–50 g fein geriebener Parmesan, plus mehr zum Servieren</li>\n<li>1 TL getrockneter Oregano</li>\n<li>1 TL italienische Kräuter</li>\n<li>1 Prise Chiliflocken, nach Geschmack mehr</li>\n<li>Salz</li>\n<li>Schwarzer Pfeffer</li>\n</ul>\n<h3>Instructions</h3>\n<ol>\n<li><strong>Vorbereiten</strong> — Zwiebel und Knoblauch fein würfeln. Karotten und Sellerie in kleine Stücke schneiden. Sonnengetrocknete Tomaten abtropfen lassen, dabei 2–3 EL Öl aus dem Glas auffangen, und die Tomaten grob hacken. Basilikum grob schneiden.</li>\n<li><strong>Hähnchen garen</strong> — 1 EL Tomatenöl in einem großen Topf erhitzen. Hähnchenbrust salzen und pfeffern und bei mittlerer Hitze vollständig durchgaren. Je nach Dicke dauert das etwa 5–7 Minuten pro Seite; die Kerntemperatur sollte 75 °C erreichen. Aus dem Topf nehmen und kurz ruhen lassen.</li>\n<li><strong>Gemüse anschwitzen</strong> — Weiteres Tomatenöl in den Topf geben. Zwiebel, Karotten und Sellerie bei mittlerer Hitze 6–8 Minuten anschwitzen. Knoblauch zufügen und etwa 30 Sekunden mitbraten.</li>\n<li><strong>Ablöschen</strong> — Mit Weißwein ablöschen und 1–2 Minuten offen köcheln lassen.</li>\n<li><strong>Suppe ansetzen</strong> — Tomatenmark einrühren und kurz anrösten. Sonnengetrocknete Tomaten, Wasser, Hühnerbrühe, Orzo, Oregano, italienische Kräuter und Chiliflocken zugeben. Gut umrühren und aufkochen.</li>\n<li><strong>Orzo garen</strong> — Zugedeckt bei kleiner bis mittlerer Hitze etwa 10 Minuten köcheln lassen, bis die Orzo fast gar sind. Zwischendurch mehrmals umrühren, damit nichts am Topfboden ansetzt.</li>\n<li><strong>Hähnchen zerpflücken</strong> — Die gegarte Hähnchenbrust mit zwei Gabeln in mundgerechte Stücke zupfen.</li>\n<li><strong>Cremig fertigstellen</strong> — Hähnchen, Kochsahne, Spinat, Basilikum und 40–50 g Parmesan einrühren. Weitere 2–3 Minuten sanft ziehen lassen, bis der Spinat zusammenfällt und alles heiß ist.</li>\n<li><strong>Abschmecken und servieren</strong> — Mit Salz, schwarzem Pfeffer und bei Bedarf weiteren Chiliflocken abschmecken. In tiefen Tellern mit zusätzlichem Parmesan servieren.</li>\n</ol>\n<h3>Notes</h3>\n<ul>\n<li>Dazu passt Knoblauchbrot.</li>\n<li>Für eine dickere, eintopfartige Konsistenz die Suppe nach dem Kochen 5 Minuten stehen lassen. Für eine dünnere Suppe etwas mehr Wasser oder Hühnerbrühe einrühren.</li>\n<li>Für eine alkoholfreie Variante den Weißwein durch 100 ml Hühnerbrühe plus 1–2 TL Zitronensaft ersetzen.</li>\n<li>Die Kochzeit des Hähnchens hängt von der Dicke der Stücke ab; im Zweifel die Kerntemperatur prüfen.</li>\n</ul>\n<h3>Tags</h3>\n<p>#risoni #orzo #soup #stew #chicken #spinach #sun-dried-tomatoes #one-pot</p>",
+      "searchText": "cremige hähnchen-risoni-suppe dinner italian-inspired contains chicken chicken one-pot orzo risoni soup spinach stew sun-dried-tomatoes   cremige hähnchen risoni suppe\n\n category:  dinner\n cuisine:  italian inspired\n prep time:  20 min\n cook time:  30 min\n serves:  4 people\n diet:  contains chicken\n source:  von bene übermitteltes rezept, metrisch umgerechnet\n\ncremige, würzige suppe zwischen eintopf und one pot orzo – mit hähnchen, sonnengetrockneten tomaten, spinat und basilikum.\n\n  ingredients\n\n      600 g hähnchenbrust\n      1 mittelgroße gelbe zwiebel\n      3 knoblauchzehen\n      3 karotten\n      3 stangen staudensellerie\n      1 glas sonnengetrocknete tomaten in öl  ca. 200 g; öl aufbewahren \n      2 el tomatenmark  ca. 30 g \n      120 ml trockener weißwein\n      1 l wasser\n      1 hühnerbrühwürfel für 1 l wasser oder 1 el hühnerbrühpaste\n      150 g risoni / orzo / kritharaki\n      250 ml kochsahne oder sahne\n      60 g frischer babyspinat  ca. 2 handvoll \n      1 handvoll frisches basilikum\n      40–50 g fein geriebener parmesan, plus mehr zum servieren\n      1 tl getrockneter oregano\n      1 tl italienische kräuter\n      1 prise chiliflocken, nach geschmack mehr\n      salz\n      schwarzer pfeffer\n\n  instructions\n\n1.  vorbereiten  — zwiebel und knoblauch fein würfeln. karotten und sellerie in kleine stücke schneiden. sonnengetrocknete tomaten abtropfen lassen, dabei 2–3 el öl aus dem glas auffangen, und die tomaten grob hacken. basilikum grob schneiden.\n2.  hähnchen garen  — 1 el tomatenöl in einem großen topf erhitzen. hähnchenbrust salzen und pfeffern und bei mittlerer hitze vollständig durchgaren. je nach dicke dauert das etwa 5–7 minuten pro seite; die kerntemperatur sollte 75 °c erreichen. aus dem topf nehmen und kurz ruhen lassen.\n3.  gemüse anschwitzen  — weiteres tomatenöl in den topf geben. zwiebel, karotten und sellerie bei mittlerer hitze 6–8 minuten anschwitzen. knoblauch zufügen und etwa 30 sekunden mitbraten.\n4.  ablöschen  — mit weißwein ablöschen und 1–2 minuten offen köcheln lassen.\n5.  suppe ansetzen  — tomatenmark einrühren und kurz anrösten. sonnengetrocknete tomaten, wasser, hühnerbrühe, orzo, oregano, italienische kräuter und chiliflocken zugeben. gut umrühren und aufkochen.\n6.  orzo garen  — zugedeckt bei kleiner bis mittlerer hitze etwa 10 minuten köcheln lassen, bis die orzo fast gar sind. zwischendurch mehrmals umrühren, damit nichts am topfboden ansetzt.\n7.  hähnchen zerpflücken  — die gegarte hähnchenbrust mit zwei gabeln in mundgerechte stücke zupfen.\n8.  cremig fertigstellen  — hähnchen, kochsahne, spinat, basilikum und 40–50 g parmesan einrühren. weitere 2–3 minuten sanft ziehen lassen, bis der spinat zusammenfällt und alles heiß ist.\n9.  abschmecken und servieren  — mit salz, schwarzem pfeffer und bei bedarf weiteren chiliflocken abschmecken. in tiefen tellern mit zusätzlichem parmesan servieren.\n\n  notes\n\n  dazu passt knoblauchbrot.\n  für eine dickere, eintopfartige konsistenz die suppe nach dem kochen 5 minuten stehen lassen. für eine dünnere suppe etwas mehr wasser oder hühnerbrühe einrühren.\n  für eine alkoholfreie variante den weißwein durch 100 ml hühnerbrühe plus 1–2 tl zitronensaft ersetzen.\n  die kochzeit des hähnchens hängt von der dicke der stücke ab; im zweifel die kerntemperatur prüfen.\n\n  tags\n\n risoni  orzo  soup  stew  chicken  spinach  sun dried tomatoes  one pot\n"
     },
     {
       "slug": "dinner-falafel-halloumi-bowl-mit-gemuese-und-kraeuterquark",
