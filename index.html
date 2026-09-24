@@ -104,7 +104,7 @@
         padding: 28px clamp(18px, 4vw, 54px) 48px;
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
       }
 
       .topbar {
@@ -123,7 +123,7 @@
       }
 
       .toolbar {
-        width: min(100%, 960px);
+        width: 100%;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -137,7 +137,7 @@
       }
 
       .layout {
-        width: min(100%, 960px);
+        width: 100%;
         min-width: 0;
         display: flex;
         flex-direction: column;
@@ -321,11 +321,6 @@
       }
 
       @media (min-width: 1280px) {
-        .toolbar,
-        .layout {
-          width: min(100%, 1020px);
-        }
-
         .recipe-button {
           flex-basis: 270px;
           min-height: 86px;
