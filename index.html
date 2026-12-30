@@ -2,718 +2,1043 @@
 <html lang="de">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Bene & Iga Recipes</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2042%2044%22%20fill=%22none%22%20stroke=%22%23204fbf%22%20stroke-width=%222.6%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cstyle%3E%40media(prefers-color-scheme:dark)%7Bsvg%7Bstroke:%23a8c5ff%7D%7D%3C/style%3E%3Cpath%20d=%22M25%202v12q0%206%205%207v19m5-38v12q0%206-5%207M30%202v11M4%2013c4-8%2012-6%2018-3s13%206%2017%201M3%2019c4-8%2012-6%2018-3s13%206%2017%201M6%2038V28c0-7%206-9%2012-6s7%205%207%2011M12%2040V29c0-4%207-3%207%203v6%22/%3E%3C/svg%3E" />
+    <title>Bene &amp; Iga · Rezepte</title>
     <style>
       :root {
-        color-scheme: light;
-        --bg: #f8f5ef;
-        --surface: #fffdfa;
-        --surface-strong: #fff8ec;
-        --ink: #20211d;
-        --muted: #6f7068;
-        --line: #ded7ca;
-        --accent: #267064;
-        --accent-strong: #174c44;
-        --tomato: #bf4e3a;
-        --gold: #d39a2c;
-        --shadow: 0 18px 50px rgba(42, 35, 22, 0.12);
+        --ink: #19212a;
+        --muted: #56636d;
+        --blue: #204fbf;
+        --line: #dde2e8;
+        --paper: #f6f8fa;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        color: var(--ink);
+        accent-color: var(--blue);
+        -webkit-text-size-adjust: 100%;
       }
-
       * {
         box-sizing: border-box;
       }
-
-      html {
-        overflow-x: clip;
-      }
-
-      body {
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol {
         margin: 0;
-        background:
-          radial-gradient(circle at 14% 8%, rgba(211, 154, 44, 0.18), transparent 28rem),
-          linear-gradient(135deg, #f8f5ef 0%, #eef4ef 48%, #f8f1e5 100%);
-        color: var(--ink);
-        font-family:
-          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-          sans-serif;
-        line-height: 1.5;
-        overflow-x: hidden;
       }
-
-      a {
+      body {
+        display: grid;
+        grid-template-columns: clamp(310px, 26vw, 400px) minmax(0, 1fr);
+      }
+      button,
+      select,
+      input {
+        font: inherit;
         color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
       }
-
-      .app {
-        width: min(100%, 1120px);
-        min-height: 100vh;
-        margin: 0 auto;
+      button,
+      select,
+      a,
+      summary,
+      label,
+      input[type='checkbox'] {
+        cursor: pointer;
       }
-
-      .brand {
+      a {
+        color: var(--blue);
+        text-underline-offset: 0.2em;
+      }
+      :focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 3px;
+      }
+      button,
+      .tools a,
+      #jump a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        justify-content: center;
+        color: var(--blue);
+        min-height: 44px;
+        font-size: 0.94rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      button:disabled {
+        color: var(--muted);
+        opacity: 0.65;
+        cursor: default;
+      }
+      button svg,
+      a svg,
+      .search svg {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+      [hidden],
+      #back,
+      #jump {
+        display: none;
+      }
+      #index {
+        background: var(--paper);
+        border-right: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+      #index header {
+        padding: 1.6rem 1.45rem 0;
+      }
+      h1 {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 0.6rem;
+        font-weight: 760;
+        font-size: 1.6rem;
+        letter-spacing: -0.05em;
+        margin-bottom: 1.6rem;
       }
-
-      .brand-mark {
-        display: grid;
-        width: 44px;
-        height: 44px;
-        place-items: center;
-        border-radius: 8px;
-        background: var(--accent);
-        color: #fff;
-        font-size: 24px;
+      h1 svg {
+        color: var(--blue);
       }
-
-      h1 {
-        margin: 0;
-        font-size: 1.3rem;
-        line-height: 1.15;
-        letter-spacing: 0;
+      .search,
+      .filters label,
+      .filters {
+        display: flex;
+        align-items: center;
       }
-
-      .subtitle {
-        margin: 3px 0 0;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
       .search {
-        width: min(100%, 440px);
-        min-height: 44px;
-        padding: 0 14px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--surface);
+        background: white;
+        border: 1px solid #bdc5d0;
+        border-radius: 7px;
+        color: var(--muted);
+        padding: 0 0.75rem;
+        gap: 0.6rem;
+      }
+      .search:focus-within {
+        outline: 2px solid var(--blue);
+      }
+      #query {
+        width: 100%;
+        min-width: 0;
         color: var(--ink);
-        font: inherit;
+        height: 45px;
         outline: none;
       }
-
-      .search:focus {
-        border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(38, 112, 100, 0.16);
+      .filters {
+        justify-content: space-between;
+        gap: 0.6rem;
+        font-size: 0.94rem;
+        padding: 0.35rem 0;
+        border-bottom: 1px solid var(--line);
       }
-
-      .main {
+      .filters label,
+      select {
+        gap: 0.45rem;
+        height: 44px;
+      }
+      select {
         min-width: 0;
-        max-width: 100%;
-        padding: 28px clamp(18px, 4vw, 54px) 48px;
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
+        font-weight: 600;
+        margin-left: -0.18rem;
       }
-
-      .topbar {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 28px;
-        margin-bottom: 32px;
-        padding: 18px 20px;
-        border: 1px solid rgba(32, 33, 29, 0.1);
-        border-radius: 12px;
-        background: rgba(255, 253, 250, 0.82);
-        box-shadow: 0 8px 28px rgba(42, 35, 22, 0.07);
-        backdrop-filter: blur(16px);
+      input[type='checkbox'] {
+        margin: 0;
+        width: 18px;
+        height: 18px;
+        flex: none;
       }
-
-      .toolbar {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 24px;
+      #results {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 0 0.7rem 2rem;
       }
-
-      .count {
+      #count {
+        font-size: 0.85rem;
         color: var(--muted);
-        font-weight: 700;
+        margin: 1.1rem 0.75rem 0.45rem;
       }
-
-      .layout {
-        width: 100%;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-      }
-
-      .recipe-list {
-        width: 100%;
-        min-width: 0;
-        max-width: 100%;
-        display: flex;
-        gap: 12px;
-        max-height: none;
-        overflow-x: auto;
-        overflow-y: hidden;
-        padding: 2px 2px 14px;
-        overscroll-behavior-x: contain;
-        scroll-padding-inline: 2px;
-        scroll-snap-type: x proximity;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .recipe-button {
-        flex: 0 0 clamp(220px, 26vw, 290px);
-        width: auto;
-        min-height: 92px;
-        padding: 13px 14px;
-        border: 1px solid rgba(32, 33, 29, 0.1);
-        border-radius: 8px;
-        background: rgba(255, 253, 250, 0.9);
-        color: var(--ink);
-        text-align: left;
-        cursor: pointer;
-        box-shadow: 0 8px 24px rgba(42, 35, 22, 0.07);
-        scroll-snap-align: start;
-      }
-
-      .recipe-button:focus-visible,
-      .chip:focus-visible,
-      .search:focus-visible {
-        outline: 3px solid rgba(38, 112, 100, 0.22);
-        outline-offset: 2px;
-      }
-
-      .recipe-button:hover,
-      .recipe-button[aria-selected="true"] {
-        border-color: rgba(38, 112, 100, 0.52);
-        background: var(--surface-strong);
-      }
-
-      .recipe-title {
+      #list a {
         display: block;
-        font-weight: 850;
-        line-height: 1.2;
+        color: var(--ink);
+        padding: 0.85rem 0.75rem;
+        line-height: 1.35;
+        font-weight: 550;
+        text-decoration: none;
+        border-radius: 6px;
       }
-
-      .recipe-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px 10px;
-        margin-top: 8px;
+      #list a span {
+        display: block;
+        margin-top: 0.24rem;
         color: var(--muted);
-        font-size: 0.86rem;
+        font-size: 0.85rem;
+        font-weight: 400;
       }
-
-      .recipe-detail {
+      #list a:hover {
+        background: #e9edf3;
+      }
+      #list a[aria-current] {
+        color: #123d9b;
+        background: #dee9ff;
+      }
+      #list a[aria-current] span {
+        color: #365492;
+      }
+      #reset {
+        padding: 0 0.75rem;
+      }
+      main {
         width: 100%;
-        min-width: 0;
-        max-width: 100%;
-        overflow: hidden;
-        border: 1px solid rgba(32, 33, 29, 0.11);
-        border-radius: 8px;
-        background: rgba(255, 253, 250, 0.94);
-        box-shadow: var(--shadow);
+        max-width: 1170px;
+        margin: 0 auto;
+        padding: 1.5rem clamp(2rem, 4vw, 5rem) 5rem;
         overflow-wrap: anywhere;
       }
-
-      .detail-header {
-        padding: 28px 34px;
-        background:
-          linear-gradient(135deg, rgba(38, 112, 100, 0.12), rgba(191, 78, 58, 0.1)),
-          var(--surface-strong);
-        border-bottom: 1px solid rgba(32, 33, 29, 0.1);
+      main:focus {
+        outline: 0;
       }
-
-      .detail-heading {
+      .tools,
+      .modeHead,
+      .modeFoot {
         display: flex;
-        align-items: flex-start;
+        align-items: center;
+        gap: 1.6rem;
         justify-content: space-between;
-        gap: 20px;
       }
-
-      .share-button {
-        flex: 0 0 auto;
-        min-height: 40px;
-        padding: 8px 13px;
-        border: 1px solid rgba(38, 112, 100, 0.35);
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.78);
-        color: var(--accent-strong);
-        cursor: pointer;
-        font: inherit;
-        font-weight: 750;
+      #share {
+        margin-left: auto;
       }
-
-      .share-button:hover {
-        border-color: var(--accent);
-        background: #fff;
+      #cook,
+      #next {
+        background: var(--blue);
+        color: white;
+        border-radius: 7px;
+        padding: 0 1.05rem;
       }
-
-      .share-button:focus-visible {
-        outline: 3px solid rgba(38, 112, 100, 0.22);
-        outline-offset: 2px;
+      #cook:hover,
+      #next:hover {
+        background: #173a8d;
       }
-
-      .share-status {
-        min-height: 1.4em;
-        margin: 10px 0 0;
-        color: var(--accent-strong);
-        font-size: 0.86rem;
-        font-weight: 700;
+      #status {
         text-align: right;
+        color: var(--muted);
+        font-size: 0.9rem;
       }
-
-      .detail-header h2 {
-        margin: 0;
-        max-width: 18ch;
-        font-size: clamp(2rem, 2.6vw, 3rem);
-        line-height: 1.08;
-        letter-spacing: 0;
-        overflow-wrap: normal;
+      #status input {
+        width: 100%;
+        border: 1px solid var(--line);
+        padding: 0.4rem;
+      }
+      h2 {
+        font-size: clamp(2.2rem, 3.8vw, 3.8rem);
+        line-height: 1.09;
+        letter-spacing: -0.045em;
+        max-width: 24ch;
+        margin: 1.8rem 0 1.15rem;
+        text-wrap: balance;
         hyphens: auto;
       }
-
-      .detail-facts {
+      #facts {
         display: flex;
+        gap: 0.4rem 1.35rem;
         flex-wrap: wrap;
-        gap: 8px 10px;
-        max-width: 520px;
-        margin-top: 20px;
+        color: var(--muted);
+        font-size: 0.96rem;
       }
-
-      .fact {
-        padding: 7px 10px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.74);
-        color: var(--accent-strong);
-        font-size: 0.9rem;
-        font-weight: 750;
+      #intro {
+        max-width: 62ch;
+        margin-top: 0.9rem;
       }
-
-      .detail-body {
-        padding: 28px 34px 34px;
-        font-size: 0.98rem;
-      }
-
-      .detail-body h3 {
-        margin: 30px 0 10px;
-        padding-top: 20px;
+      .columns {
+        margin-top: 2rem;
+        padding-top: 1.7rem;
         border-top: 1px solid var(--line);
-        font-size: 1.15rem;
+        display: grid;
+        grid-template-columns: minmax(0, 34fr) minmax(0, 57fr);
+        gap: clamp(2rem, 4.6vw, 5.2rem);
       }
-
-      .detail-body h3:first-child {
-        margin-top: 0;
-        padding-top: 0;
-        border-top: 0;
+      h3 {
+        font-size: 1.42rem;
+        letter-spacing: -0.035em;
+        margin-bottom: 1rem;
       }
-
-      .detail-body ul,
-      .detail-body ol {
-        padding-left: 1.25rem;
+      h4 {
+        font-size: 1rem;
+        margin: 1.4rem 0 0.45rem;
       }
-
-      .detail-body li {
-        margin: 0.45rem 0;
+      #items ul,
+      #steps ol,
+      #pantryItems ul {
+        list-style: none;
+        padding: 0;
       }
-
-      .detail-body p {
-        margin: 0.75rem 0;
+      #items label,
+      #pantryItems label {
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+        padding: 0.57rem 0;
+        line-height: 1.45;
+        border-bottom: 1px solid var(--line);
       }
-
-      @media (min-width: 1280px) {
-        .recipe-button {
-          flex-basis: 270px;
-          min-height: 86px;
-        }
+      section label input,
+      #pantryItems input {
+        transform: translateY(3px);
       }
-
-      .source {
-        margin-top: 28px;
-        color: var(--muted);
-        font-size: 0.88rem;
-      }
-
-      .empty {
-        padding: 24px;
-        border: 1px dashed var(--line);
-        border-radius: 8px;
-        background: rgba(255, 253, 250, 0.72);
+      label:has(:checked) > span {
+        text-decoration: line-through;
         color: var(--muted);
       }
-
-      @media (max-width: 900px) {
-        .layout {
-          width: 100%;
-          align-items: stretch;
-          gap: 18px;
+      #steps ol {
+        counter-reset: steps;
+      }
+      #steps li {
+        position: relative;
+        margin-bottom: 1.5rem;
+        padding-left: 2rem;
+        font-size: 1.09rem;
+        line-height: 1.65;
+        counter-increment: steps;
+        max-width: 65ch;
+      }
+      #steps li::before {
+        content: counter(steps) '.';
+        position: absolute;
+        left: 0;
+        color: var(--blue);
+        font-weight: 700;
+      }
+      #notes {
+        color: var(--muted);
+        line-height: 1.55;
+      }
+      #notes h3 {
+        margin: 1.6rem 0 0.65rem;
+        font-size: 1.14rem;
+        color: var(--ink);
+      }
+      #notes ul {
+        padding-left: 1.2rem;
+      }
+      #notes li,
+      #notes p {
+        margin-bottom: 0.65rem;
+      }
+      dialog {
+        width: min(94vw, 710px);
+        max-width: 100%;
+        max-height: 92dvh;
+        padding: 0;
+        border: 0;
+        border-radius: 12px;
+        color: var(--ink);
+        overflow-wrap: anywhere;
+      }
+      dialog[open] {
+        display: flex;
+        flex-direction: column;
+      }
+      dialog::backdrop {
+        background: #0e162a88;
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      .modeHead,
+      .modeFoot {
+        padding: 0.9rem 1.5rem;
+        border-bottom: 1px solid var(--line);
+      }
+      #close {
+        width: 44px;
+        flex: none;
+      }
+      .modeFoot {
+        border-top: 1px solid var(--line);
+        border-bottom: 0;
+      }
+      #stage {
+        padding: 1.8rem;
+        overflow: auto;
+      }
+      #current {
+        font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+        line-height: 1.5;
+        min-height: 10em;
+      }
+      #current small {
+        display: block;
+        color: var(--blue);
+        font-weight: 650;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+      }
+      summary {
+        color: var(--blue);
+        font-weight: 600;
+        padding: 0.7rem 0;
+      }
+      @media (max-width: 1050px) {
+        .columns {
+          grid-template-columns: 1fr;
         }
-
-        .recipe-list {
-          width: 100%;
-          display: flex;
-          gap: 12px;
-          max-height: none;
-          scroll-padding-inline: 0;
+        #items ul {
+          columns: 2;
+          column-gap: 2rem;
         }
-
-        .recipe-button {
-          flex: 0 0 min(78vw, 320px);
-          width: auto;
-          min-height: 112px;
-          scroll-snap-align: start;
-        }
-
-        .recipe-detail {
-          width: 100%;
+        #items li {
+          break-inside: avoid;
         }
       }
-
-      @media (max-width: 560px) {
+      @media (max-width: 800px) {
         body {
-          background: linear-gradient(180deg, #fffdfa 0%, #eef4ef 54%, #f8f1e5 100%);
+          display: block;
         }
-
-        .brand {
-          width: 100%;
+        #index {
+          position: static;
+          border: 0;
+          background: white;
         }
-
+        body:has(main:not([hidden])) #index {
+          display: none;
+        }
+        #index header {
+          padding-top: 1.1rem;
+        }
         h1 {
-          font-size: 1.12rem;
+          margin-bottom: 1rem;
         }
-
-        .subtitle {
-          font-size: 0.82rem;
+        #list a {
+          border-bottom: 1px solid var(--line);
+          border-radius: 0;
+          font-size: 1.1rem;
+          padding-block: 1rem;
         }
-
-        .search {
-          min-height: 46px;
+        main {
+          padding: 0 1.25rem 6rem;
         }
-
-        .main {
-          padding: 16px 14px 36px;
+        .tools {
+          gap: 1rem;
+          padding: 0.75rem 0;
         }
-
-        .topbar {
-          align-items: stretch;
-          flex-direction: column;
-          gap: 16px;
-          margin-bottom: 18px;
-          padding: 16px;
+        #back {
+          display: flex;
         }
-
-        .search {
-          width: 100%;
+        h2 {
+          font-size: clamp(2rem, 7.6vw, 2.85rem);
+          margin-top: 0.9rem;
         }
-
-        .toolbar {
+        .columns {
+          gap: 2rem;
+          margin-top: 1.35rem;
+          padding-top: 1.25rem;
+        }
+        #jump {
+          display: flex;
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          background: white;
+          border-top: 1px solid var(--line);
+          padding-bottom: env(safe-area-inset-bottom);
+        }
+        #jump a {
+          width: 50%;
+          min-height: 52px;
+        }
+        section {
+          scroll-margin-top: 1rem;
+        }
+        dialog {
+          width: 100vw;
+          height: 100dvh;
+          max-height: 100dvh;
+          border-radius: 0;
+        }
+        #stage {
+          flex: 1;
+          padding: 1.25rem;
+        }
+        .modeFoot {
+          padding-bottom: max(1rem, env(safe-area-inset-bottom));
+        }
+        #items label,
+        #pantryItems label {
+          min-height: 45px;
+        }
+      }
+      @media (max-width: 550px) {
+        #items ul {
+          columns: auto;
+        }
+      }
+      @media print {
+        body {
+          display: block;
+        }
+        #index,
+        .tools,
+        #jump,
+        #clear,
+        #status,
+        dialog[open] {
+          display: none !important;
+        }
+        main {
+          padding: 0;
+        }
+        .columns {
+          grid-template-columns: 1fr 1.6fr;
+        }
+        #items ul {
+          columns: auto;
+        }
+        li {
+          break-inside: avoid;
+        }
+        label:has(:checked) > span {
+          text-decoration: none;
+        }
+      }
+      @media (max-width: 800px) {
+        .tools {
           position: sticky;
           top: 0;
-          z-index: 2;
-          align-items: flex-start;
-          flex-direction: column;
-          gap: 4px;
-          margin: 0 -14px 14px;
-          padding: 10px 14px;
-          border-bottom: 1px solid rgba(32, 33, 29, 0.1);
-          background: rgba(248, 245, 239, 0.94);
-          backdrop-filter: blur(12px);
+          z-index: 1;
+          background: white;
+          border-bottom: 1px solid var(--line);
         }
+        section {
+          scroll-margin-top: 5rem;
+        }
+        #jump {
+          z-index: 1;
+        }
+      }
+      @media (max-width: 360px) {
+        .tools {
+          gap: 0.6rem;
+        }
+        #cook {
+          padding: 0 0.65rem;
+        }
+        #share svg {
+          display: none;
+        }
+      }
+      #modeVariant p {
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+      }
 
-        .brand-mark {
-          width: 40px;
-          height: 40px;
-        }
-
-        .recipe-list {
-          padding-inline: 0;
-          scroll-padding-inline: 0;
-        }
-
-        .recipe-button {
-          flex-basis: min(78vw, 280px);
-        }
-
-        .recipe-title {
-          font-size: 0.98rem;
-        }
-
-        .recipe-meta {
-          font-size: 0.78rem;
-        }
-
-        .detail-header h2 {
-          max-width: none;
-          font-size: 1.65rem;
-        }
-
-        .detail-heading {
-          align-items: stretch;
-          flex-direction: column;
-          gap: 14px;
-        }
-
-        .share-button {
-          width: 100%;
-        }
-
-        .share-status {
-          text-align: left;
-        }
-
-        .detail-header,
-        .detail-body {
-          padding: 20px 16px;
-        }
-
-        .detail-facts {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 7px;
-          margin-top: 14px;
-        }
-
-        .fact {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          min-width: 0;
-          padding: 6px 9px;
-          font-size: 0.82rem;
-          text-align: center;
-        }
-
-        .detail-body ul,
-        .detail-body ol {
-          padding-left: 1.1rem;
-        }
+      #variant:not(:empty) {
+        margin: 1.6rem 0;
+        border-left: 3px solid var(--blue);
+        padding-left: 1rem;
+      }
+      #variant h3 {
+        font-size: 1.14rem;
+        margin-bottom: 0.45rem;
+      }
+      #variant p {
+        line-height: 1.6;
       }
     </style>
   </head>
   <body>
-    <div class="app">
-      <main class="main">
-        <header class="topbar">
-          <div class="brand">
-            <div class="brand-mark" aria-hidden="true">🍳</div>
-            <div>
-              <h1>Bene & Iga Recipes</h1>
-              <p class="subtitle">Markdown-Rezepte, schnell durchsuchbar.</p>
-            </div>
-          </div>
+    <aside id="index" aria-label="Rezeptverzeichnis">
+      <header>
+        <h1>
+          <svg
+            aria-hidden="true"
+            width="38"
+            height="40"
+            viewBox="0 0 42 44"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M25 2v12q0 6 5 7v19m5-38v12q0 6-5 7M30 2v11M4 13c4-8 12-6 18-3s13 6 17 1M3 19c4-8 12-6 18-3s13 6 17 1M6 38V28c0-7 6-9 12-6s7 5 7 11M12 40V29c0-4 7-3 7 3v6"
+            /></svg
+          >Bene &amp; Iga
+        </h1>
+        <label class="search">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" />
+          </svg>
           <input
-            id="search"
-            class="search"
+            id="query"
             type="search"
+            aria-label="Rezepte oder Zutaten suchen"
+            placeholder="Rezept oder Zutat"
             autocomplete="off"
-            placeholder="Rezepte durchsuchen..."
-            aria-label="Rezepte durchsuchen"
           />
-        </header>
-
-        <div class="toolbar">
-          <div>
-            <strong>Rezepte</strong>
-            <span id="count" class="count"></span>
-          </div>
+        </label>
+        <div class="filters">
+          <select id="category" aria-label="Kategorie">
+            <option value="">Alle Rezepte</option>
+          </select>
+          <label><input id="air" type="checkbox" /> Airfryer</label>
         </div>
-
-        <div class="layout">
-          <section id="recipeList" class="recipe-list" aria-label="Rezepte"></section>
-          <article id="recipeDetail" class="recipe-detail" aria-live="polite"></article>
+      </header>
+      <div id="results">
+        <p id="count" role="status">Lade Rezepte …</p>
+        <nav id="list" aria-label="Rezepte"></nav>
+        <button id="reset" hidden>Filter zurücksetzen</button>
+      </div>
+    </aside>
+    <main id="detail" tabindex="-1" hidden>
+      <div class="tools">
+        <a href="?" id="back"
+          ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16" /></svg>Rezepte</a
+        >
+        <button id="share">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2" /></svg
+          >Teilen
+        </button>
+        <button id="cook">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z" /></svg>Kochen
+        </button>
+      </div>
+      <div id="status" role="status"></div>
+      <article>
+        <h2 id="title"></h2>
+        <div id="facts"></div>
+        <div id="intro"></div>
+        <div class="columns">
+          <section id="ingredients">
+            <h3>Zutaten</h3>
+            <div id="items"></div>
+            <button id="clear" hidden>Häkchen entfernen</button>
+          </section>
+          <section id="instructions">
+            <h3>Zubereitung</h3>
+            <div id="steps"></div>
+            <div id="variant"></div>
+            <div id="notes"></div>
+          </section>
         </div>
-      </main>
-    </div>
-
+      </article>
+      <div id="jump"><a href="#ingredients">Zutaten</a><a href="#instructions">Zubereitung</a></div>
+    </main>
+    <dialog id="mode" aria-labelledby="dish">
+      <div class="modeHead">
+        <strong id="dish"></strong
+        ><button id="close" aria-label="Kochmodus schließen">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></svg>
+        </button>
+      </div>
+      <div id="stage">
+        <div id="current" aria-live="polite"></div>
+        <details id="modeVariant" hidden></details>
+        <details id="pantry">
+          <summary>Zutaten</summary>
+          <div id="pantryItems"></div>
+        </details>
+      </div>
+      <div class="modeFoot"><button id="prev">Zurück</button><button id="next">Weiter</button></div>
+    </dialog>
+    <noscript>Bitte aktiviere JavaScript, um die Rezepte zu lesen.</noscript>
     <script>
-      const state = {
-        recipes: [],
-        query: "",
-        selectedSlug: "",
-      };
+      'use strict';
 
-      const els = {
-        search: document.querySelector("#search"),
-        recipeList: document.querySelector("#recipeList"),
-        recipeDetail: document.querySelector("#recipeDetail"),
-        count: document.querySelector("#count"),
-      };
-
+      const $ = (id) => document.getElementById(id);
+      const mobile = matchMedia('(max-width: 800px)');
       const labels = {
-        breakfast: "Frühstück",
-        lunch: "Lunch",
-        dinner: "Dinner",
-        snacks: "Snacks",
-        baking: "Backen",
-        sides: "Beilagen",
+        breakfast: 'Frühstück',
+        lunch: 'Mittagessen',
+        dinner: 'Abendessen',
+        sides: 'Beilagen',
+        baking: 'Süßes',
+        snacks: 'Snacks',
+        recipes: 'Weitere',
       };
-
-      function pretty(value) {
-        return labels[value] || value.replace(/-/g, " ");
-      }
-
-      function metaParts(recipe) {
-        return [
-          pretty(recipe.category),
-          recipe.prepTime && `Prep ${recipe.prepTime}`,
-          recipe.cookTime && `Cook ${recipe.cookTime}`,
-          recipe.serves,
-        ].filter(Boolean);
-      }
-
+      const fold = (text) =>
+        text
+          .toLowerCase()
+          .replaceAll('ß', 'ss')
+          .replace(/([aou])e/g, '$1')
+          .normalize('NFD')
+          .replace(/\p{M}/gu, '');
       function recipeUrl(slug) {
-        const url = new URL(window.location.pathname, window.location.origin);
-        url.searchParams.set("recipe", slug);
-        return url.toString();
+        const url = new URL(location.href);
+        url.hash = '';
+        url.search = '';
+        if (slug) url.searchParams.set('recipe', slug);
+        return url;
+      }
+      const requested = () => new URL(location.href).searchParams.get('recipe');
+      const checks = new Map();
+      let recipes = [],
+        current,
+        steps = [],
+        step = 0,
+        lock;
+      let listOffset = 0;
+
+      function element(tag, text) {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        return node;
       }
 
-      function slugFromUrl() {
-        return new URL(window.location.href).searchParams.get("recipe") || "";
+      function time(recipe) {
+        const parts = [recipe.prepTime, recipe.cookTime].map((t) => String(t || '').match(/\d+/g));
+        if (parts.some((p) => !p)) return '';
+        const low = +parts[0][0] + +parts[1][0];
+        const high = +parts[0].at(-1) + +parts[1].at(-1);
+        return (low === high ? low : low + '–' + high) + ' Min.';
       }
 
-      function syncUrl(slug, mode = "replace") {
-        if (!slug || slugFromUrl() === slug) return;
-        const method = mode === "push" ? "pushState" : "replaceState";
-        window.history[method]({ recipe: slug }, "", recipeUrl(slug));
+      function renderList() {
+        const words = fold($('query').value).trim().split(/\s+/);
+        const hits = recipes.filter(
+          (r) =>
+            (!$('category').value || $('category').value === r.category) &&
+            (!$('air').checked || r.tags.includes('airfryer')) &&
+            words.every((word) => r.search.includes(word)),
+        );
+        $('count').textContent =
+          hits.length === 0
+            ? 'Keine passenden Rezepte'
+            : hits.length === 1
+              ? '1 Rezept'
+              : hits.length + ' Rezepte';
+        $('reset').hidden = hits.length > 0;
+        $('list').replaceChildren(
+          ...hits.map((r) => {
+            const link = element('a', r.title);
+            link.href = recipeUrl(r.slug);
+            link.dataset.slug = r.slug;
+            link.append(
+              element('span', [labels[r.category] || r.category, time(r)].filter(Boolean).join(' · ')),
+            );
+            link.onclick = (event) => {
+              if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              if (requested() === r.slug) {
+                window.scrollTo(0, 0);
+                return;
+              }
+              listOffset = $('results').scrollTop;
+              history.pushState({ fromList: mobile.matches }, '', link.href);
+              show(r);
+              if (mobile.matches) $('detail').focus();
+            };
+            return link;
+          }),
+        );
+        $('results').scrollTop = 0;
+        return hits;
       }
 
-      async function shareRecipe(recipe) {
-        const url = recipeUrl(recipe.slug);
-        const shareData = {
-          title: recipe.title,
-          text: `${recipe.title} – Bene & Iga Recipes`,
-          url,
-        };
-
-        if (navigator.share) {
-          try {
-            await navigator.share(shareData);
-            return "Link geteilt.";
-          } catch (error) {
-            if (error.name === "AbortError") return "";
-          }
-        }
-
-        await navigator.clipboard.writeText(url);
-        return "Link kopiert.";
-      }
-
-      function filteredRecipes() {
-        const query = state.query.trim().toLowerCase();
-        return state.recipes.filter((recipe) => !query || recipe.searchText.includes(query));
-      }
-
-      function renderList(recipes) {
-        els.recipeList.innerHTML = "";
-        recipes.forEach((recipe) => {
-          const button = document.createElement("button");
-          button.className = "recipe-button";
-          button.type = "button";
-          button.setAttribute("aria-selected", String(recipe.slug === state.selectedSlug));
-          button.innerHTML = `
-            <span class="recipe-title">${recipe.title}</span>
-            <span class="recipe-meta">${metaParts(recipe)
-              .map((part) => `<span>${part}</span>`)
-              .join("")}</span>
-          `;
-          button.addEventListener("click", () => {
-            state.selectedSlug = recipe.slug;
-            syncUrl(recipe.slug, "push");
-            render();
-            if (window.matchMedia("(max-width: 900px)").matches) {
-              els.recipeDetail.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
-          });
-          els.recipeList.appendChild(button);
-        });
-      }
-
-      function renderDetail(recipe) {
-        if (!recipe) {
-          els.recipeDetail.className = "empty";
-          els.recipeDetail.innerHTML = "Kein Rezept gefunden. Filter lockern oder Suche ändern.";
+      function filter() {
+        const hits = renderList();
+        if (mobile.matches) {
+          listOffset = 0;
           return;
         }
-
-        els.recipeDetail.className = "recipe-detail";
-        const facts = [
-          pretty(recipe.category),
-          recipe.cuisine,
-          recipe.prepTime && `Prep ${recipe.prepTime}`,
-          recipe.cookTime && `Cook ${recipe.cookTime}`,
-          recipe.serves,
-          recipe.diet,
-        ].filter(Boolean);
-
-        els.recipeDetail.innerHTML = `
-          <header class="detail-header">
-            <div class="detail-heading">
-              <h2>${recipe.title}</h2>
-              <button class="share-button" type="button" data-share-recipe>
-                ↗ Rezept teilen
-              </button>
-            </div>
-            <p class="share-status" role="status" aria-live="polite"></p>
-            <div class="detail-facts">
-              ${facts.map((fact) => `<span class="fact">${fact}</span>`).join("")}
-            </div>
-          </header>
-          <div class="detail-body">
-            ${recipe.html}
-            <p class="source">Quelle: <code>${recipe.sourcePath}</code></p>
-          </div>
-        `;
-
-        const shareButton = els.recipeDetail.querySelector("[data-share-recipe]");
-        const shareStatus = els.recipeDetail.querySelector(".share-status");
-        shareButton.addEventListener("click", async () => {
-          shareStatus.textContent = "";
-          try {
-            shareStatus.textContent = await shareRecipe(recipe);
-          } catch (error) {
-            shareStatus.textContent = "Link konnte nicht kopiert werden.";
-          }
-        });
+        const r = hits.includes(current) ? current : hits[0];
+        if (current !== r) history.replaceState(null, '', recipeUrl(r?.slug));
+        show(r);
       }
 
-      function render() {
-        const recipes = filteredRecipes();
-        if (!recipes.some((recipe) => recipe.slug === state.selectedSlug)) {
-          state.selectedSlug = recipes[0]?.slug || "";
-          syncUrl(state.selectedSlug);
+      function tickList() {
+        const selected = checks.get(current.slug) || new Set();
+        checks.set(current.slug, selected);
+        const lists = [$('items'), $('pantryItems')];
+        $('pantryItems').replaceChildren(...Array.from($('items').children, (el) => el.cloneNode(true)));
+        for (const list of lists) {
+          list.querySelectorAll('li').forEach((li, index) => {
+            const input = document.createElement('input');
+            input.type = 'checkbox';
+            input.checked = selected.has(index);
+            const label = document.createElement('label');
+            const text = document.createElement('span');
+            text.append(...li.childNodes);
+            label.append(input, text);
+            li.append(label);
+            input.onchange = () => {
+              if (input.checked) selected.add(index);
+              else selected.delete(index);
+              lists.forEach((l) => (l.querySelectorAll('input')[index].checked = input.checked));
+              $('clear').hidden = !selected.size;
+            };
+          });
         }
-        els.count.textContent = `(${recipes.length}/${state.recipes.length})`;
-        renderList(recipes);
-        renderDetail(recipes.find((recipe) => recipe.slug === state.selectedSlug));
+        $('clear').hidden = !selected.size;
+        $('clear').onclick = () => {
+          selected.clear();
+          lists.forEach((l) => l.querySelectorAll('input').forEach((c) => (c.checked = false)));
+          $('clear').hidden = true;
+        };
       }
 
-      async function init() {
-        const response = await fetch("recipes.json", { cache: "no-store" });
-        window.recipeData = await response.json();
-        state.recipes = window.recipeData.recipes;
-        const requestedSlug = slugFromUrl();
-        state.selectedSlug = state.recipes.some((recipe) => recipe.slug === requestedSlug)
-          ? requestedSlug
-          : state.recipes[0]?.slug || "";
-        syncUrl(state.selectedSlug);
-        els.search.addEventListener("input", (event) => {
-          state.query = event.target.value;
-          render();
-        });
-        window.addEventListener("popstate", () => {
-          const slug = slugFromUrl();
-          if (state.recipes.some((recipe) => recipe.slug === slug)) {
-            state.selectedSlug = slug;
-            state.query = "";
-            els.search.value = "";
-            render();
+      // Handle both the older English sections and the German recipe format.
+      function renderBody(r) {
+        const body = document.createElement('template');
+        body.innerHTML = r.html;
+        for (const id of ['intro', 'items', 'steps', 'variant', 'notes']) $(id).replaceChildren();
+        $('modeVariant').replaceChildren();
+        $('modeVariant').hidden = true;
+        let section = 'intro';
+        for (const node of Array.from(body.content.children)) {
+          const title = node.textContent.trim();
+          if (/^H[1-6]$/.test(node.tagName)) {
+            if (/^(Tags|Schlagwörter)$/i.test(title)) {
+              section = 'skip';
+              continue;
+            }
+            if (/^(Ingredients|Zutaten)$/i.test(title)) {
+              section = 'items';
+              continue;
+            }
+            if (/^Servieren$/i.test(title) && section === 'items') {
+              section = 'notes';
+              $('notes').append(element('h3', title));
+              continue;
+            }
+            if (/^(Instructions|Zubereitung|Anleitung)$/i.test(title)) {
+              section = 'steps';
+              continue;
+            }
+            if (/^Airfryer-Variante$/i.test(title)) {
+              section = 'variant';
+              $('variant').append(element('h3', title));
+              $('modeVariant').hidden = false;
+              $('modeVariant').append(element('summary', title));
+              continue;
+            }
+            if (/^(Notes|Notizen|Nutrition|Tipps)$/i.test(title)) {
+              section = 'notes';
+              $('notes').append(
+                element('h3', { Notes: 'Notizen', Nutrition: 'Nährwerte' }[title] || title),
+              );
+              continue;
+            }
+            if (section === 'intro') section = 'items';
+            if (section !== 'skip') $(section).append(element('h4', title));
+            continue;
           }
-        });
-        render();
+          if (section === 'intro') {
+            if (/^(Stored house|House version|House adaptation|Adapted house|Aus Bene)/i.test(title)) {
+              $('notes').append(node);
+              continue;
+            }
+            if (
+              /^(Category|Cuisine|Prep time|Cook time|Serves|Diet|Kategorie|Küche|Portionen|Vorbereitung|Garzeit|Ernährung):/i.test(
+                title,
+              )
+            )
+              continue;
+            if (/^(Source|Quelle):/i.test(title)) {
+              const url = title.match(/https?:\/\/[^\s]+/);
+              if (url && URL.canParse?.(url[0])) {
+                const a = element('a', 'Quelle · ' + new URL(url[0]).hostname.replace(/^www\./, ''));
+                a.href = url[0];
+                node.replaceChildren(a);
+              }
+              $('notes').append(node);
+              continue;
+            }
+          }
+          if (section === 'variant') $('modeVariant').append(node.cloneNode(true));
+          if (section !== 'skip') $(section).append(node);
+        }
+        tickList();
+        steps = [...$('steps').querySelectorAll('ol > li')];
+        $('cook').hidden = steps.length === 0;
+        if (!$('steps').children.length)
+          $('steps').append(element('p', 'Die Zubereitung fehlt noch in der Sammlung.'));
       }
 
+      function show(r) {
+        const active = r && (!mobile.matches || requested());
+        $('detail').hidden = !active;
+        document.title = active ? r.title + ' · Bene & Iga' : 'Bene & Iga · Rezepte';
+        for (const a of $('list').children) {
+          if (active && a.dataset.slug === r.slug) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        }
+        if (!active) {
+          current = undefined;
+          $('results').scrollTop = listOffset;
+          return;
+        }
+        if (current === r) return;
+        current = r;
+        $('status').replaceChildren();
+        $('title').textContent = r.title;
+        const portions = r.serves?.replace(/people|persons/i, 'Portionen');
+        const diet = r.diet?.replace(/🌱/g, '').trim();
+        const diets = {
+          Vegetarian: 'Vegetarisch',
+          Vegan: 'Vegan',
+          'Contains chicken': 'Mit Hähnchen',
+          'Vegetarian / Vegan': 'Vegetarisch / vegan',
+        };
+        const facts = [
+          portions,
+          r.prepTime && r.prepTime.replace(/min/i, 'Min.') + ' Vorbereitung',
+          r.cookTime && r.cookTime.replace(/min/i, 'Min.') + ' Garzeit',
+          diets[diet],
+        ];
+        $('facts').replaceChildren(...facts.filter(Boolean).map((t) => element('span', t)));
+        renderBody(r);
+        window.scrollTo(0, 0);
+      }
+
+      for (const link of $('jump').children) {
+        link.onclick = (event) => {
+          event.preventDefault();
+          $(link.hash.slice(1)).scrollIntoView();
+        };
+      }
+
+      function route() {
+        if ($('mode').open) $('mode').close();
+        const slug = requested();
+        const target = recipes.find((r) => r.slug === slug);
+        if (slug && !target) {
+          history.replaceState(null, '', recipeUrl());
+          reset();
+          show(null);
+          $('count').textContent = 'Rezept nicht gefunden. Alle Rezepte';
+          return;
+        }
+        if (target && ![...$('list').children].some((a) => a.dataset.slug === slug)) reset();
+        show(
+          target ||
+            (!mobile.matches && recipes.find((r) => r.slug === $('list').firstChild?.dataset.slug)),
+        );
+        if (!mobile.matches) {
+          const selected = $('list').querySelector('[aria-current]');
+          if (selected && selected.offsetTop > $('results').clientHeight)
+            selected.scrollIntoView({ block: 'center' });
+        }
+      }
+
+      function reset() {
+        $('query').value = $('category').value = '';
+        $('air').checked = false;
+        listOffset = 0;
+        renderList();
+      }
+
+      $('query').oninput = $('category').onchange = $('air').onchange = filter;
+      $('reset').onclick = () => {
+        reset();
+        filter();
+        $('query').focus();
+      };
+      $('back').onclick = (e) => {
+        e.preventDefault();
+        if (history.state?.fromList) history.back();
+        else {
+          history.replaceState(null, '', recipeUrl());
+          route();
+        }
+      };
+      $('share').onclick = async () => {
+        const url = recipeUrl(current.slug).href;
+        try {
+          if (navigator.share) await navigator.share({ title: current.title, url });
+          else {
+            await navigator.clipboard.writeText(url);
+            $('status').textContent = 'Link kopiert';
+          }
+        } catch (e) {
+          if (e.name === 'AbortError') return;
+          const field = document.createElement('input');
+          field.readOnly = true;
+          field.setAttribute('aria-label', 'Rezeptlink zum Kopieren');
+          field.value = url;
+          $('status').replaceChildren(field);
+          field.select();
+        }
+      };
+      function displayStep(i) {
+        step = i;
+        $('current').replaceChildren(
+          element('small', 'Schritt ' + (step + 1) + ' von ' + steps.length),
+          steps[i].textContent,
+        );
+        $('prev').disabled = i === 0;
+        $('next').textContent = i === steps.length - 1 ? 'Fertig' : 'Weiter';
+        $('stage').scrollTop = 0;
+      }
+      async function keepAwake() {
+        if (!navigator.wakeLock || !$('mode').open || document.hidden) return;
+        try {
+          lock = await navigator.wakeLock.request('screen');
+          if (!$('mode').open) await lock.release();
+        } catch {
+          /* Cooking also works without a screen wake lock. */
+        }
+      }
+      $('cook').onclick = () => {
+        $('dish').textContent = current.title;
+        $('modeVariant').open = $('air').checked && !$('modeVariant').hidden;
+        $('pantry').open = false;
+        displayStep(0);
+        $('mode').showModal();
+        keepAwake();
+      };
+      document.addEventListener('visibilitychange', keepAwake);
+      $('mode').onclose = () => lock?.release().catch(() => {});
+      $('close').onclick = () => $('mode').close();
+      $('prev').onclick = () => displayStep(step - 1);
+      $('next').onclick = () => (step === steps.length - 1 ? $('mode').close() : displayStep(step + 1));
+      $('mode').onkeydown = (event) => {
+        if (event.key === 'ArrowLeft' && step) displayStep(step - 1);
+        if (event.key === 'ArrowRight' && step + 1 < steps.length) displayStep(step + 1);
+      };
+      async function init() {
+        const response = await fetch('recipes.json', { cache: 'no-cache' });
+        if (!response.ok) throw new Error(response.status);
+        recipes = (await response.json()).recipes.sort((a, b) => a.title.localeCompare(b.title, 'de'));
+        for (const r of recipes)
+          r.search = fold([r.title, r.searchText, r.tags.join(' '), labels[r.category]].join(' '));
+        const categories = new Set(recipes.map((r) => r.category));
+        for (const category of [...new Set([...Object.keys(labels), ...categories])]) {
+          if (!categories.has(category)) continue;
+          $('category').add(new Option(labels[category] || category, category));
+        }
+        renderList();
+        route();
+        addEventListener('popstate', route);
+        mobile.addEventListener('change', route);
+      }
       init().catch((error) => {
-        els.recipeDetail.className = "empty";
-        els.recipeDetail.textContent = `Konnte Rezepte nicht laden: ${error.message}`;
+        console.error(error);
+        $('count').textContent = 'Rezepte konnten nicht geladen werden.';
+        const retry = element('button', 'Erneut versuchen');
+        retry.onclick = () => location.reload();
+        $('list').replaceChildren(retry);
       });
     </script>
   </body>
